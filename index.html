@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCR dan Validasi DCFK: usulan Sparkz Solution untuk Jasa Raharja</title>
+<style>
+:root{--ink:#0f2a3d;--paper:#f6f8fa;--teal:#0e7c86;--amber:#b87a00;--muted:#526574;--line:#cfd9e0;--panel:#e8eff3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#d9e2e8;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;background:var(--paper);overflow:hidden}
+.slide{position:absolute;inset:0;padding:60px 80px 80px;display:none;flex-direction:column}
+.slide.on{display:flex}
+h1,h2,h3{font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:60px;line-height:1.08;max-width:980px}
+h2{font-size:44px;line-height:1.1}
+h3{font-size:24px;margin-bottom:8px}
+.kicker{font-size:20px;color:var(--teal);font-weight:600;margin-bottom:18px}
+.lead{font-size:23px;line-height:1.45;color:var(--muted);max-width:980px;margin-top:22px}
+.body{flex:1;display:flex;margin-top:34px;min-height:0}
+p,li{font-size:20px;line-height:1.45}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:auto}
+.col{border-left:4px solid var(--teal);padding-left:20px}
+.col p{color:var(--muted);font-size:19px}
+.note{font-size:17px;color:var(--muted);margin-top:auto}
+.foot{position:absolute;left:80px;right:80px;bottom:26px;display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+/* latar belakang */
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;width:100%;align-items:center}
+.split ul{list-style:none;display:grid;gap:22px}
+.split li{padding-left:20px;border-left:4px solid var(--line)}
+.big{background:var(--ink);color:#fff;padding:44px 40px;border-radius:6px}
+.big b{display:block;font-family:Charter,Georgia,serif;font-size:76px;line-height:1;letter-spacing:-.02em}
+.big span{display:block;font-size:24px;margin-top:10px}
+.big small{display:block;font-size:17px;margin-top:22px;color:#b9cad6}
+/* tabel */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:19px;vertical-align:top}
+th{font-size:16px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;width:25%}
+td.t{color:var(--teal);font-weight:600}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;width:100%;align-self:flex-start}
+.step{position:relative;background:var(--panel);padding:18px 16px;border-radius:6px;min-height:196px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;border:8px solid transparent;border-left:12px solid var(--teal);transform:translateY(-50%)}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:16px;margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{font-size:16px;color:var(--muted)}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.out div{padding:16px 20px;border-radius:6px;font-size:18px;line-height:1.4}
+.out .ok{border:2px solid var(--teal)}
+.out .rv{border:2px solid var(--amber)}
+.out b{display:block;font-size:19px;margin-bottom:2px}
+/* server */
+.srv{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;width:100%}
+.srv td{font-size:18px;padding:11px 14px}
+.srv td:first-child{width:30%}
+.side{background:var(--ink);color:#fff;padding:28px 28px;border-radius:6px;align-self:start}
+.side p{color:#dbe6ee;font-size:18px;margin-bottom:14px}
+.side p:last-child{margin:0;color:#b9cad6;font-size:16px}
+.side b{color:#fff}
+.nav{position:absolute;right:76px;bottom:16px;display:flex;gap:6px}
+.nav button{background:none;border:1px solid var(--line);color:var(--muted);width:34px;height:30px;border-radius:4px;font-size:16px;cursor:pointer}
+.nav button:hover{background:var(--panel)}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media print{
+ @page{size:1280px 720px;margin:0}
+ html,body{height:auto;overflow:visible;background:#fff}
+ #stage{position:static;transform:none!important;width:1280px;height:auto}
+ .slide{display:flex!important;position:relative;width:1280px;height:720px;break-after:page}
+ .foot,.nav{display:none}
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-live="polite">
+
+<section class="slide on" aria-label="Ringkasan Eksekutif">
+  <p class="kicker">Ringkasan eksekutif</p>
+  <h1>Membaca dokumen tindakan rumah sakit, lalu memeriksanya ke DCFK</h1>
+  <p class="lead">Sistem mengubah scan dokumen tindakan menjadi PDF yang bisa dicari, mengekstrak diagnosa, obat, dan alat kesehatan, menormalisasinya, lalu mencocokkannya dengan DCFK. Hasilnya berupa status per item, dengan penjelasan untuk kasus yang meragukan.</p>
+  <div class="cols">
+    <div class="col"><h3>Self-hosted, open-source</h3><p>Model berjalan di server terisolasi tanpa akses keluar. Data pasien tetap di lingkungan Jasa Raharja.</p></div>
+    <div class="col"><h3>DCFK dicek secara deterministik</h3><p>Pencocokan memakai aturan exact, fuzzy, dan embedding. AI membantu membaca tulisan tangan dan menjelaskan, bukan memutuskan.</p></div>
+    <div class="col"><h3>Manusia memutuskan yang ragu</h3><p>Item berkepercayaan rendah masuk antrean review, lengkap dengan jejak audit.</p></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Latar Belakang">
+  <h2>Latar belakang</h2>
+  <div class="body">
+    <div class="split">
+      <ul>
+        <li>Dokumen tindakan datang sebagai scan campuran: sebagian tulisan tangan, sebagian teks komputer.</li>
+        <li>Pencocokan manual ke DCFK memakan waktu dan bisa berbeda antar verifikator.</li>
+        <li>Data kesehatan bersifat sensitif (UU PDP), sehingga layanan AI di cloud eksternal tidak dapat dipakai.</li>
+        <li>Proporsi tulisan tangan dan kualitas scan belum diketahui. Keduanya diukur di fase awal.</li>
+      </ul>
+      <div class="big"><b>3.000–6.000</b><span>halaman per hari</span><small>Asumsi: 500–600 dokumen per hari, 6–10 halaman per dokumen.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Tujuan dan Metrik Keberhasilan">
+  <h2>Tujuan dan metrik keberhasilan</h2>
+  <div class="body" style="flex-direction:column">
+    <table>
+      <tr><th>Tujuan</th><th>Metrik</th><th>Target (usulan)</th></tr>
+      <tr><td>Digitalisasi</td><td>Halaman yang menjadi PDF searchable</td><td class="t">≥ 99% tanpa gagal</td></tr>
+      <tr><td>Ekstraksi akurat</td><td>Akurasi per bidang: nama obat, dosis, diagnosa, alkes</td><td class="t">Cetak ≥ 95%, tulisan tangan ≥ 85%</td></tr>
+      <tr><td>Validasi DCFK andal</td><td>Recall item “tidak sesuai” terhadap keputusan verifikator</td><td class="t">≥ 95%</td></tr>
+      <tr><td>Efisiensi</td><td>Waktu verifikator per dokumen</td><td class="t">Turun ≥ 50% dari baseline</td></tr>
+      <tr><td>Kapasitas</td><td>Throughput harian</td><td class="t">6.000 halaman, headroom 2×</td></tr>
+      <tr><td>Keamanan</td><td>Temuan audit kritis saat go-live</td><td class="t">0</td></tr>
+    </table>
+    <p class="note">Target bersifat usulan dan ditetapkan final setelah benchmark. Baseline waktu manual diukur di fase awal.</p>
+  </div>
+</section>
+
+<section class="slide" aria-label="Lingkup Produk">
+  <h2>Lingkup produk</h2>
+  <div class="cols" style="margin-top:36px">
+    <div class="col"><h3>Rilis 1 (MVP)</h3><ul style="padding-left:20px;display:grid;gap:7px;color:var(--muted)">
+      <li>Ingest batch, pra-proses, deteksi duplikat</li><li>OCR dan PDF searchable</li><li>Klasifikasi cetak vs tulisan tangan</li><li>Ekstraksi dan normalisasi (ICD-10, nama generik)</li><li>Pencocokan DCFK</li><li>Antarmuka review, audit log, ekspor hasil</li></ul></div>
+    <div class="col"><h3>Rilis 2</h3><ul style="padding-left:20px;display:grid;gap:7px;color:var(--muted)">
+      <li>Dasbor operasional dan akurasi</li><li>Manajemen versi DCFK</li><li>Umpan balik reviewer untuk perbaikan model</li><li>Penjelasan AI untuk item ambigu</li></ul></div>
+    <div class="col"><h3>Rilis 3 (opsional)</h3><ul style="padding-left:20px;display:grid;gap:7px;color:var(--muted)">
+      <li>Integrasi ke sistem internal Jasa Raharja</li><li>Server atau GPU cadangan</li><li>Fine-tuning model tulisan tangan</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:36px">Di luar lingkup awal: keputusan klaim final, integrasi dua arah dengan sistem rumah sakit, dan pelatihan model dari nol.</p>
+</section>
+
+<section class="slide" aria-label="Alur Pengguna">
+  <h2>Alur pengguna</h2>
+  <div class="body" style="flex-direction:column;margin-top:30px">
+    <div class="flow">
+      <div class="step"><i>1</i><h3>Dokumen masuk</h3><p>Scan masuk antrean. Duplikat dan halaman kosong dilewati.</p></div>
+      <div class="step"><i>2</i><h3>Klasifikasi</h3><p>Cetak atau tulisan tangan, per halaman atau region.</p></div>
+      <div class="step"><i>3</i><h3>Baca</h3><p>Cetak: OCR khusus. Tulisan tangan: model visi dengan kandidat dari DCFK.</p></div>
+      <div class="step"><i>4</i><h3>Normalisasi</h3><p>Diagnosa ke ICD-10. Obat ke nama generik, kekuatan, sediaan.</p></div>
+      <div class="step"><i>5</i><h3>Cek DCFK</h3><p>Exact, fuzzy, embedding, dengan skor kepercayaan per item.</p></div>
+    </div>
+    <div class="out">
+      <div class="ok"><b>Kepercayaan tinggi</b>Lolos otomatis sesuai kebijakan yang disetujui Jasa Raharja.</div>
+      <div class="rv"><b>Kepercayaan rendah</b>Masuk antrean review. Reviewer melihat dokumen asli di samping hasil, lalu mengoreksi dan menyetujui.</div>
+    </div>
+    <p class="note">Semua hasil dan koreksi tersimpan dengan jejak audit.</p>
+  </div>
+</section>
+
+<section class="slide" aria-label="Estimasi Kasar Server">
+  <h2>Estimasi kasar server</h2>
+  <div class="body">
+    <div class="srv">
+      <table>
+        <tr><td>GPU</td><td>96 GB (misalnya RTX PRO 6000 Blackwell) atau H100/H200 80 GB ke atas</td></tr>
+        <tr><td>CPU dan RAM</td><td>32 core server-class, 256 GB DDR5 ECC</td></tr>
+        <tr><td>Penyimpanan sistem</td><td>2 × 1,92 TB NVMe (RAID 1)</td></tr>
+        <tr><td>Penyimpanan dokumen</td><td>8–16 TB RAID (sekitar 3–4 TB per tahun)</td></tr>
+        <tr><td>Jaringan dan daya</td><td>10 GbE di VLAN terisolasi, PSU redundan, UPS</td></tr>
+        <tr><td>Perangkat lunak</td><td>Ubuntu 24.04, Docker, vLLM, PostgreSQL dengan pgvector</td></tr>
+      </table>
+      <div class="side">
+        <p><b>Satu server cukup untuk fase awal.</b></p>
+        <p>Untuk produksi, tambahkan server atau GPU cadangan dan backup terenkripsi.</p>
+        <p>Ini estimasi kasar. Spesifikasi final ditetapkan setelah benchmark dan pengecekan hardware yang sudah tersedia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foot"><span>Sparkz Solution</span><span id="pg"></span></div>
+<div class="nav"><button id="prev" aria-label="Slide sebelumnya">‹</button><button id="next" aria-label="Slide berikutnya">›</button></div>
+</main>
+<script>
+(function(){
+  var st=document.getElementById('stage'),sl=[].slice.call(document.querySelectorAll('.slide')),pg=document.getElementById('pg'),i=0;
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='translate('+(-640*s)+'px,'+(-360*s)+'px) scale('+s+')';}
+  function go(n){i=Math.max(0,Math.min(sl.length-1,n));sl.forEach(function(e,k){e.classList.toggle('on',k===i)});pg.textContent=(i+1)+' / '+sl.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+  addEventListener('resize',fit);fit();
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(sl.length-1);
+    else if(e.key==='f'&&document.fullscreenEnabled){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+  document.getElementById('next').onclick=function(){go(i+1)};
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+  var h=parseInt(location.hash.slice(1),10);go(h>0?h-1:0);
+})();
+</script>
+</body>
+</html>
